@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="DARK DIARY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>DARK DIARY</title>
+<style>
+:root{color-scheme:dark;--bg:#09090d;--panel:#14141a;--panel2:#1b1b23;--line:#393943;--silver:#dedee6;--muted:#9a9aa7;--soft:#c2c2cd}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% -10%,#30303a 0,#111116 34%,#08080b 75%);color:#eee;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background:repeating-conic-gradient(from 0deg at 100% 0%,transparent 0deg 9deg,#b9b9c8 9.2deg 9.5deg,transparent 9.7deg 18deg);mask-image:radial-gradient(ellipse at top right,#000 0,transparent 48%)}
+*{scrollbar-color:#555560 #111}button,input,textarea{font:inherit}.wrap{max-width:1120px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 18px calc(38px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0 17px}.brand{font:18px Georgia,serif;letter-spacing:.22em}.brand em{font-style:normal;color:#a8a8b5}.pill{border:1px solid #555560;border-radius:30px;padding:7px 11px;font-size:10px;letter-spacing:.12em;color:var(--soft)}
+.hero{padding:34px 0 24px;display:flex;justify-content:space-between;align-items:end;gap:15px}.eyebrow{font-size:10px;letter-spacing:.25em;color:var(--muted)}h1{font:clamp(39px,8vw,66px)/1 Georgia,serif;letter-spacing:.1em;margin:12px 0}.subline{font:italic 14px Georgia,serif;color:var(--muted)}#date{font-size:12px;color:var(--muted);text-align:right}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.card{background:linear-gradient(145deg,#1a1a21ed,#101015f2);border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 15px 40px #0005;margin-bottom:14px}.card h2{font:20px Georgia,serif;font-weight:400;margin:0 0 15px;letter-spacing:.04em}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}.stat{background:#0d0d12;border:1px solid #30303a;border-radius:11px;padding:13px}.stat b{font:27px Georgia,serif;display:block}.stat span{font-size:9px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.btn{border:1px solid #595965;background:transparent;color:#eee;border-radius:8px;padding:10px 13px;font-size:11px;letter-spacing:.06em;cursor:pointer}.btn:active{transform:scale(.98)}.primary{background:#d9d9e1;color:#101014;border-color:#d9d9e1}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #2c2c35}.row:last-child{border:0}.muted{color:var(--muted);font-size:11px}.grade{border:1px solid #60606c;border-radius:8px;padding:5px 10px;font:18px Georgia,serif}.task{padding:10px 0;border-bottom:1px solid #2c2c35;font-size:12px;color:#d4d4dc}.task:last-child{border:0}.task label{display:flex;gap:9px;align-items:flex-start}.task input{accent-color:#c8c8d2;margin-top:2px}.field{width:100%;background:#0b0b10;color:#eee;border:1px solid #3b3b46;border-radius:9px;padding:11px;margin:6px 0}.note{min-height:90px;resize:vertical}.quote{font:italic 18px/1.5 Georgia,serif;color:#d4d4dc}.small{font-size:10px;line-height:1.55;color:var(--muted)}.notice{border:1px solid #625c4d;background:#211e18;color:#ded3bb;border-radius:10px;padding:11px;font-size:11px;line-height:1.5;margin:12px 0}.good{border-color:#495b50;background:#151e19;color:#c9dfd0}.hidden{display:none!important}.webstatus{font-size:10px;color:var(--muted);margin-top:8px}.spinner{display:inline-block;animation:turn 8s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}footer{text-align:center;color:#777783;font:10px Georgia,serif;letter-spacing:.18em;padding:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.date{text-align:left}.stats{gap:6px}.stat{padding:10px}.stat b{font-size:24px}.wrap{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">✧ <em>DARK</em> DIARY</div><div class="pill"><span class="spinner">✧</span> YOUR PRIVATE SPACE</div></header>
+<section class="hero"><div><div class="eyebrow">A PRIVATE PLACE FOR YOUR STUDY LIFE</div><h1>DARK DIARY</h1><div class="subline">Учёба — под контролем. Стиль — только твой.</div></div><div id="date"></div></section>
+<div class="layout">
+<main>
+<section class="stats">
+<div class="stat"><b id="avg">—</b><span>Средний балл</span></div>
+<div class="stat"><b id="gradeCount">0</b><span>Оценки</span></div>
+<div class="stat"><b id="taskCount">0</b><span>Задания</span></div>
+</section>
+<section class="card">
+<h2>✧ Мои оценки</h2><div id="grades"><div class="muted">Пока оценок нет. Подключи МЭШ или добавь оценку вручную.</div></div>
+<div class="btnrow"><button class="btn" id="addGrade">＋ Добавить оценку</button><button class="btn" id="exportData">Экспорт данных</button></div>
+</section>
+<section class="card">
+<h2>✧ Расписание</h2><div id="schedule"><div class="muted">Добавь уроки вручную или загрузи их после подключения источника.</div></div>
+<div class="btnrow"><button class="btn" id="addLesson">＋ Добавить урок</button></div>
+</section>
+</main>
+<aside>
+<section class="card">
+<h2>🕸 Подключение МЭШ</h2>
+<p class="muted">Подключение задумано для синхронизации оценок, расписания и домашних заданий.</p>
+<div class="notice">Безопасность: не вводи пароль МЭШ в эту страницу и не отправляй его в чат. Сейчас официальный способ авторизации/API для этой сборки ещё не настроен.</div>
+<button class="btn primary" id="meshInfo">Настроить подключение</button>
+<div id="meshDetails" class="hidden">
+<div class="notice">Чтобы подключить реальные данные, нужен проверенный официальный API или отдельный серверный коннектор с безопасной авторизацией. Неофициальные методы могут перестать работать и могут нарушать правила сервиса. Этот прототип не перехватывает логин, пароль или cookies.</div>
+<a class="btn" href="https://school.mos.ru/" target="_blank" rel="noopener">Открыть официальный портал МЭШ ↗</a>
+<p class="small">После того как будет найден разрешённый способ интеграции, сюда можно добавить кнопку синхронизации. Сейчас данные МЭШ не загружаются автоматически.</p>
+</div>
+<div class="webstatus" id="connection">Статус: локальный режим</div>
+</section>
+<section class="card">
+<h2>✧ Домашние задания</h2><div id="tasks"><div class="muted">Пока заданий нет.</div></div>
+<div class="btnrow"><button class="btn" id="addTask">＋ Добавить задание</button></div>
+</section>
+<section class="card">
+<h2>✧ Личная заметка</h2><textarea id="note" class="field note" placeholder="Мысли, планы, напоминания..."></textarea><div class="small" id="noteStatus">Заметка автоматически сохраняется на этом устройстве.</div>
+</section>
+<section class="card"><h2>✧ A little reminder</h2><div class="quote">“Even the darkest night will end and the sun will rise.”</div><div class="small" style="margin-top:12px;letter-spacing:.14em">DARK DIARY · EST. FOR YOU</div></section>
+</aside>
+</div>
+<footer>✧ DARK DIARY · BLACK / SILVER / SPIDER WEB ✧</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='darkDiaryPwa_v1';
+let data={grades:[],tasks:[],schedule:[],note:''};
+try{data={...data,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+$('date').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function render(){
+ $('gradeCount').textContent=data.grades.length;
+ $('avg').textContent=data.grades.length?(data.grades.reduce((a,x)=>a+Number(x.value),0)/data.grades.length).toFixed(2):'—';
+ $('taskCount').textContent=data.tasks.filter(x=>!x.done).length;
+ $('grades').innerHTML=data.grades.length?data.grades.slice().reverse().map(x=>`<div class="row"><div><div>${esc(x.subject)}</div><div class="muted">${esc(x.date||'')}</div></div><span class="grade">${esc(x.value)}</span></div>`).join(''):'<div class="muted">Пока оценок нет. Подключи МЭШ или добавь оценку вручную.</div>';
+ $('tasks').innerHTML=data.tasks.length?data.tasks.map((x,i)=>`<div class="task"><label><input type="checkbox" data-task="${i}" ${x.done?'checked':''}><span>${esc(x.text)}</span></label></div>`).join(''):'<div class="muted">Пока заданий нет.</div>';
+ $('schedule').innerHTML=data.schedule.length?data.schedule.map(x=>`<div class="row"><div>${esc(x.time)} · ${esc(x.subject)}</div><span class="muted">${esc(x.room||'')}</span></div>`).join(''):'<div class="muted">Добавь уроки вручную или загрузи их после подключения источника.</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('addGrade').onclick=()=>{let subject=prompt('Предмет:');if(!subject)return;let value=prompt('Оценка (например, 5):');if(!value||isNaN(Number(value)))return;data.grades.push({subject,value,date:new Date().toLocaleDateString('ru-RU')});save()};
+$('addTask').onclick=()=>{let text=prompt('Домашнее задание:');if(text){data.tasks.push({text,done:false});save()}};
+$('addLesson').onclick=()=>{let subject=prompt('Предмет:');if(!subject)return;let time=prompt('Время урока (например, 09:00):')||'';let room=prompt('Кабинет (необязательно):')||'';data.schedule.push({subject,time,room});save()};
+$('tasks').addEventListener('change',e=>{if(e.target.dataset.task!==undefined){data.tasks[Number(e.target.dataset.task)].done=e.target.checked;save()}});
+$('note').value=data.note||'';$('note').addEventListener('input',()=>{data.note=$('note').value;localStorage.setItem(KEY,JSON.stringify(data));$('noteStatus').textContent='Сохранено ✓'});
+$('meshInfo').onclick=()=>$('meshDetails').classList.toggle('hidden');
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dark-diary-backup.json';a.click();URL.revokeObjectURL(a.href)};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').then(()=>$('connection').textContent='Статус: офлайн-кэш включён').catch(()=>$('connection').textContent='Статус: локальный режим');
+window.addEventListener('online',()=>$('connection').textContent='Статус: онлайн · данные пока локальные');
+window.addEventListener('offline',()=>$('connection').textContent='Статус: офлайн · доступны сохранённые данные');
+</script>
+</body></html>
